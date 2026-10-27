@@ -1,0 +1,17 @@
+[project]
+name = "data-mining-project"
+version = "0.1.0"
+description = "Data mining project for CSC4230 "
+readme = "README.md"
+authors = [
+    { name = "Christian Gonzalez", email = "christianleegonzalez9@gmail.com" }
+]
+requires-python = ">=3.15"
+dependencies = []
+
+[project.scripts]
+data-mining-project = "data_mining_project:main"
+
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14.0"]
+build-backend = "uv_build"
