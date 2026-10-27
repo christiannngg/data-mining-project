@@ -1,0 +1,57 @@
+feature,coefficient
+num__unknown_offender_flag,-2.3687809526377785
+cat__offense_type_Rape,-1.3044366569237102
+cat__offense_type_Murder and nonnegligent manslaughter,0.9195495159311068
+cat__injury_type_Not recorded,0.6334498557574734
+cat__weapon_type_Unknown,-0.6017031943790276
+cat__hour_bin_Unknown,-0.5536456741092569
+cat__location_name_Shopping Mall,0.5251093255406485
+cat__location_name_Bar/Nightclub,-0.5207467824431925
+cat__relationship_group_Unknown,-0.49056452979153375
+cat__location_name_Grocery/Supermarket,0.428744576548487
+cat__injury_type_Other major injury,-0.3433985702168548
+cat__relationship_group_Intimate partner,0.33272964573280595
+cat__location_name_Department/Discount Store,0.3218323515886326
+cat__victim_age_group_Unknown,-0.3207406268976974
+cat__location_name_Highway/Road/Alley/Street/Sidewalk,-0.3161613214802736
+cat__location_name_Air/Bus/Train Terminal,-0.3072148312986449
+cat__offense_type_Aggravated assault,0.3063950838261308
+cat__relationship_group_Family,0.2825931164505864
+cat__weapon_type_Firearm,-0.27674649718944516
+cat__weapon_type_Knife/cutting instrument,0.2656107088378346
+cat__injury_type_No injury,-0.2649886934349061
+cat__relationship_group_Stranger,-0.2645085196450914
+cat__location_name_Other/Unknown,-0.2571799604613642
+cat__injury_type_Minor injury,-0.24578003988446243
+cat__location_name_Drug Store/Doctor's Office/Hospital,-0.23912630746143768
+cat__location_name_Park/Playground,-0.21228413622494818
+cat__location_name_Hotel/Motel/Etc.,0.1990262496954875
+cat__location_name_Convenience Store,0.17631303813623123
+cat__weapon_type_Blunt object,0.16981507578867003
+cat__hour_bin_Morning,0.16774096085160503
+num__num_victims,0.16292042577752486
+cat__location_name_Liquor Store,0.15233775378941594
+cat__offense_type_Robbery,-0.1422253906122683
+cat__location_name_Jail/Prison/Penitentiary/Corrections Facility,-0.1395503365094906
+cat__location_name_Parking/Drop Lot/Garage,-0.12310450703955296
+cat__day_type_Weekday,-0.1189637390453664
+cat__weapon_type_Personal weapons,0.11322115610147793
+num__num_known_offenders,-0.11243469858288382
+cat__weapon_type_Other weapon,0.10908530306176263
+cat__day_type_Weekend,-0.10175370873335286
+cat__hour_bin_Afternoon,0.09574872241833343
+cat__relationship_group_Acquaintance or other known,-0.08096716052545275
+cat__victim_age_group_Under 18,0.07715053830104388
+cat__hour_bin_Evening,0.06567938105879449
+cat__location_name_Residence/Home,0.05796374462329266
+cat__location_name_infrequent_sklearn,-0.032802919664953904
+cat__location_name_Restaurant,0.02622799195088294
+cat__victim_age_group_50+,0.025508646778211467
+cat__location_name_Commercial/Office Building,0.023155851327225273
+cat__location_name_Specialty Store,0.02011441570526707
+cat__location_name_School-Elementary/Secondary,-0.01944018657411945
+cat__victim_age_group_35-49,-0.019030489423105243
+cat__location_name_Service/Gas Station,0.016068542473639133
+cat__victim_age_group_25-34,0.010784804670274978
+cat__victim_age_group_18-24,0.005609678792547179
+cat__hour_bin_Night,0.003759162001805901
