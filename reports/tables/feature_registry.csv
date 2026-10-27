@@ -1,0 +1,35 @@
+field,role,feature_set,stored_in_table,source,reason
+offense_type,report_time,A,True,NIBRS_OFFENSE,Offense recorded on the report; most serious of the four violent offenses
+location_name,report_time,A,True,NIBRS_OFFENSE + LOCATION_TYPE,Where it happened is known when the crime is reported
+hour_bin,report_time,A,True,NIBRS_incident,"Time of day from the report; missing hour kept as Unknown, not imputed"
+day_type,report_time,A,True,NIBRS_incident,Weekday or weekend from the incident date
+weapon_type,report_time,A,True,NIBRS_WEAPON,Weapon or force on the primary offense; highest-priority weapon if several
+injury_type,report_time,A,True,NIBRS_VICTIM_INJURY,"Most severe injury to any victim of the primary offense; murder victims carry no injury record, so Not recorded mostly marks murder"
+num_victims,report_time,A,True,NIBRS_VICTIM_OFFENSE,Victims of the primary offense; known at the report
+victim_age_group,report_time,A,True,NIBRS_VICTIM,"First victim's age group; Unknown is exactly the non-person victims (businesses, institutions)"
+num_known_offenders,post_investigation,B,True,NIBRS_OFFENDER,Exists only once investigators identify offenders
+unknown_offender_flag,post_investigation,B,True,NIBRS_OFFENDER,Offender sequence 0; nearly a restatement of 'no suspect identified'
+relationship_group,post_investigation,B,True,NIBRS_VICTIM_OFFENDER_REL,Recorded only once an offender is known; grouped into five categories
+attempt_complete_flag,candidate,,True,NIBRS_OFFENSE,"Report-time, but not in the proposal's Set A; decide before modeling"
+victim_type,candidate,,True,NIBRS_VICTIM,"Report-time, but not in the proposal's Set A; separates person victims, officers and businesses"
+victim_sex,audit_only,,True,NIBRS_VICTIM,Demographic audit table only; sex is never a predictor
+victim_race,audit_only,,True,NIBRS_VICTIM,Demographic audit table only; race is never a predictor
+victim_ethnicity,audit_only,,True,NIBRS_VICTIM,Demographic audit table only; ethnicity is never a predictor
+offense_code,audit_only,,True,NIBRS_OFFENSE,Detailed code (for example rape subtypes) for sensitivity checks
+months_observed,audit_only,,True,NIBRS_incident,Months from incident to the data-freeze proxy; for the time-to-clear sensitivity run
+incident_month,audit_only,,True,NIBRS_incident,"Calendar month; for the temporal and sensitivity checks, not a predictor"
+incident_date,audit_only,,True,NIBRS_incident,"Needed to derive weekday, month and months observed"
+incident_id,grouping_id,,True,NIBRS_incident,Row identifier
+agency_id,grouping_id,,True,NIBRS_incident,"Used only for grouped cross-validation, bootstrap and baselines"
+agency_type_name,grouping_id,,True,agencies,"Agency attribute; grouping and audit only, per the proposal"
+county_name,grouping_id,,True,agencies,"Agency attribute; grouping and audit only, per the proposal"
+population,grouping_id,,True,agencies,"Agency attribute; grouping and audit only, per the proposal"
+agency_months_reporting,grouping_id,,True,NIBRS_incident,Months with at least one incident; selects full-year agencies for the temporal check
+cleared,outcome_defining,,True,NIBRS_ARRESTEE + NIBRS_incident,"Target: arrestee linked, or exceptional clearance A to E"
+clearance_type,outcome_defining,,True,NIBRS_ARRESTEE + NIBRS_incident,arrest / exceptional / none; for the arrest-only sensitivity run
+num_arrestees,outcome_defining,,False,NIBRS_ARRESTEE,Builds the label only; dropped
+arrest_date / arrest_type,outcome_defining,,False,NIBRS_ARRESTEE,Exists only because of the arrest; never a predictor
+cleared_except_id / code / date,outcome_defining,,False,NIBRS_incident,Builds the label only; dropped
+offender_age / sex / race / ethnicity,excluded,,False,NIBRS_OFFENDER,"Post-investigation, and sex, race and ethnicity are never predictors"
+"property records (value, loss type, recovered)",excluded,,False,NIBRS_PROPERTY,Not in either feature set; recovery counts are recorded after the report
+arrestee_groupb tables,excluded,,False,NIBRS_ARRESTEE_GROUPB,Group B offenses only; not linked to violent incidents
