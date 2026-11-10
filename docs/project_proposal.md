@@ -5,16 +5,21 @@ Christian Gonzalez & Adam Aguilar
 Department of Computer Science, California Baptist University
 <757499@calbaptist.edu> · <774958@calbaptist.edu> · October 8, 2026
 
-1. Title
+## Title
+
    Predicting Crime Clearance in California from Report-Time NIBRS Incident Data: How Much Case Solvability Is Visible Before an Investigation?
-2. Problem Statement / Research Question(s)
+
+## Problem Statement / Research Question(s)
+
    Law enforcement agencies clear only a fraction of reported violent crimes. Clearance rates have declined for decades and differ widely by offense type and by agency (Baughman, 2021; Cook & Mancik, 2024). Research on which case characteristics decide whether a crime is solved dates to the solvability-factor studies of the 1970s and 1980s (Greenwood et al., 1977; Eck, 1983). The FBI’s National Incident-Based Reporting System (NIBRS) records far more detail per incident than earlier national data, making it possible to study clearance across several violent offenses, not just homicide.
    One feature of NIBRS complicates this kind of prediction. Many fields are completed after the investigation, not when the crime is reported. Offender information and the victim-offender relationship are usually known only after investigators identify a suspect, and an “unknown offender” record closely resembles “not cleared.” A model that uses these fields can score well while mostly learning that cases with a named suspect get cleared, which is a form of target leakage (Kaufman et al., 2012). This project separates information that exists when an incident is reported from information that exists because the investigation progressed, and measures what each contributes to predicting clearance.
    • RQ1. Using only report-time features (offense type, location type, time of day, weapon or force type, injury, and the number and age group of victims), how much better than a simple baseline can a classifier predict whether a violent incident in California is cleared?
    • RQ2. How much additional predictive lift comes from fields that are typically completed after the investigation (number of known offenders, an unknown-offender flag, and the victim-offender relationship), and how much of that gain is explained by “a suspect was identified” alone?
    • RQ3. How do clearance rates and model performance differ across murder and nonnegligent manslaughter, rape, robbery, and aggravated assault, and which case profiles have the lowest clearance rates?
    • Scope: The analysis covers California incidents that include at least one of the four FBI violent offenses, reported through NIBRS. The unit of analysis is the incident. Each incident is assigned the most serious of its violent offenses in the order listed above, and the number of victims and offenders is carried as a feature. The outcome is binary: an incident is cleared if the administrative segment carries an exceptional-clearance code or at least one arrestee record is linked to the incident, and not cleared otherwise.
-3. DSR Research Approach
+
+## DSR Research Approach
+
    The project follows Design Science Research (DSR), in which a purposeful artifact is built to address a relevant problem and then evaluated (Hevner et al., 2004), using the six activities of Peffers et al. (2007). CRISP-DM (Wirth & Hipp, 2000) is the data mining process used inside the design and development activity, and Table 1 maps the two so that each is carried out once.
    The artifact is a reproducible Python notebook, run on Google Colab, that (a) builds an incident-level analysis table from the NIBRS segments, (b) trains and evaluates clearance classifiers under two information regimes, and (c) outputs an audit table of clearance rates by case profile. It has four design objectives:
    • O1, reproducibility. The pipeline runs from the raw CDE files to every reported number with fixed random seeds.
@@ -30,7 +35,8 @@ Department of Computer Science, California Baptist University
    Evaluation Evaluation Unseen-agency validation, ablations, sensitivity analyses, reproducibility rerun
    Communication Deployment Paper, presentation, notebook, audit table
 
-3a. Method(s): Data Mining Approach (CRISP-DM)
+## Method(s): Data Mining Approach (CRISP-DM)
+
 The project follows the CRISP-DM lifecycle (Wirth & Hipp, 2000), with techniques drawn from Han et al. (2022).
 • Business understanding. Clearance prediction is framed as binary classification, with the outcome defined in Section 2. A sensitivity analysis uses an arrest-only outcome, in which exceptional clearances are removed from the data, because exceptional clearances are tied to situations where the offender is already known (Jarvis & Regoeczi, 2009).
 • Data understanding. The primary source is the FBI CDE NIBRS download for California, which provides segment-level files for administrative, offense, victim, offender, and arrestee records with the FBI’s codes. Jacob Kaplan’s concatenated NIBRS files (Kaplan, n.d.) are an optional cross-check of the join logic and variable names. They are distributed as R and Stata files, and the versions we could confirm end at 2022, so they are not the working dataset. The audit examines class balance, reporting agencies, months reported, missing and “unknown” codes, and how many months each incident had to be cleared before the data were frozen. The FBI accepted 2023 data through March 2024 (Ridgeway, n.d.), so late-year incidents have a short window to be cleared and recorded, and 2025 is likely similar.
@@ -38,13 +44,17 @@ The project follows the CRISP-DM lifecycle (Wirth & Hipp, 2000), with techniques
 • Modeling. Logistic regression (interpretable baseline), a depth-limited decision tree, and a random forest (Breiman, 2001) are trained on Set A and on Set B, using scikit-learn (Pedregosa et al., 2011). Class weights handle imbalance. If the minority class turns out to be small (under about 20 percent), SMOTE-NC (Chawla et al., 2002), which handles categorical features, is added as a sensitivity analysis and applied only inside training folds. Hyperparameters are tuned on a small grid with agency-grouped cross-validation inside the training data. Each model is fit as a pooled model with offense type as a feature and as separate per-offense models.
 • Evaluation. See Section 3c.
 • Deployment. Results are delivered as the notebook, the feature registry, the model comparison tables, and an audit table of clearance rates by offense, location type, weapon, and victim demographic group. The output is descriptive and is not a scoring tool for individual cases.
-3b. Expected Results
+
+## Expected Results
+
 The project states hypotheses before modeling and treats any outcome as informative.
 • H1. Set A models improve on the offense-type baseline by a modest margin. A meaningful lift is defined as an increase in PR-AUC of at least 0.03 whose 95 percent agency-bootstrap interval excludes zero. The threshold will be fixed once class balance is known and before any model is compared. If H1 fails, the answer to the research question is that report-time incident features carry little solvability signal on their own.
 • H2. Set B improves substantially over Set A, and the unknown-offender flag and the victim-offender relationship account for most of the gain, as shown by dropping each feature family and re-evaluating. If so, much of the apparent predictability of clearance in NIBRS reflects suspect identification and not case characteristics.
 • H3. Clearance rates and model performance differ sharply by offense. Aggravated assault will dominate the incident count, so murder and rape results will be reported separately with wide intervals and flagged where the sample is small. Earlier homicide research suggests weapon type and victim characteristics matter (Roberts, 2007), and whether this holds for the other three offenses is tested, not assumed.
 The deliverables are the trained and evaluated models, the ranked feature-family analysis, the feature registry, the audit table, and a paper reporting the Set A versus Set B comparison.
-3c. Evaluation
+
+## Evaluation
+
 • Metrics. The primary metric is PR-AUC with “cleared” as the positive class, reported with its value for the baseline so that lift is visible (Saito & Rehmsmeier, 2015). Secondary metrics are Matthews correlation coefficient, balanced accuracy, ROC-AUC, F1, the Brier score for calibration, and confusion matrices. Accuracy is reported but not used to rank models.
 • Unseen-agency validation. Five-fold cross-validation grouped by agency (GroupKFold) tests whether models generalize to agencies they were not trained on. Baselines are the majority class and the clearance rate by offense type.
 • Within-agency validation. A stratified random split of incidents tests what incident features add when the agency is already known. The baseline here is the clearance rate by offense type within each agency, learned from training incidents only.
